@@ -1,8 +1,2 @@
-
-<?php
-$conn = mysqli_connect("localhost", "root", "", "guest_house");
-
-if (!$conn) {
-    die("Database connection failed: " . mysqli_connect_error());
-}
-?>
+<?php $sent=false; if($_SERVER['REQUEST_METHOD']==='POST'&&trim($_POST['name']??'')!==''&&filter_var($_POST['email']??'',FILTER_VALIDATE_EMAIL)&&trim($_POST['message']??'')!==''){$sent=true;} ?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contact | Guest House</title><link rel="stylesheet" href="style.css"></head><body><header class="site-header"><a class="brand" href="index.php">Guest<span>House</span></a><nav><a href="index.php">Home</a><a href="rooms.php">Rooms</a><a href="booking.php">Book Now</a><a class="active" href="contact.php">Contact</a><a href="admin.php">Dashboard</a></nav></header><main><section class="page-banner"><p class="eyebrow">WE ARE HERE TO HELP</p><h1>Contact Us</h1><p>Have a question? Send us a message.</p></section><section class="contact-layout section"><div class="contact-details"><h2>Get in touch</h2><p class="muted">For room availability and booking enquiries, contact the guest house.</p><p><strong>Address</strong><br>Guest House, Indore, Madhya Pradesh, India</p><p><strong>Email</strong><br>guesthouse@example.com</p><p><strong>Phone</strong><br>+91 00000 00000</p></div><div class="form-card"><h2>Send a message</h2><?php if($sent): ?><div class="notice success">Thank you! Your message has been received in this demo form.</div><?php endif; ?><form method="post"><label>Your name<input name="name" required></label><label>Email address<input type="email" name="email" required></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn" type="submit">Send Message</button></form><p class="form-note">Demo contact form: messages are not emailed or stored.</p></div></section></main><footer><span>© <?= date('Y') ?> Online Guest House Booking</span><span>We are happy to help.</span></footer></body></html>
