@@ -1,0 +1,1 @@
+mysqli_connect("localhost", "root", "", "guest_house");
