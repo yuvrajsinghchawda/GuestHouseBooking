@@ -1,62 +1,9 @@
-
 <?php
-include 'db.php';
-?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Our Rooms - Guest House</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<header>
-    <h2>Guest House</h2>
-    <nav>
-        <a href="index.php">Home</a>
-        <a href="rooms.php">Rooms</a>
-        <a href="booking.php">Book Now</a>
-        <a href="contact.php">Contact</a>
-        <a href="admin.php">Admin</a>
-    </nav>
-</header>
-
-<section class="rooms">
-    <h1>Our Rooms</h1>
-    <p>Choose the perfect room for your comfortable stay.</p>
-
-    <div class="room-container">
-
-        <div class="room-card">
-            <img src="images/single.jpg" alt="Single Room">
-            <h2>Single Room</h2>
-            <p>Comfortable room for one person.</p>
-            <h3>₹800 / Night</h3>
-            <a href="booking.php?room=Single Room" class="btn">Book Now</a>
-        </div>
-
-        <div class="room-card">
-            <img src="images/double.jpg" alt="Double Room">
-            <h2>Double Room</h2>
-            <p>Spacious room for two people.</p>
-            <h3>₹1500 / Night</h3>
-            <a href="booking.php?room=Double Room" class="btn">Book Now</a>
-        </div>
-
-        <div class="room-card">
-            <img src="images/family.jpg" alt="Family Room">
-            <h2>Family Room</h2>
-            <p>Comfortable room for families.</p>
-            <h3>₹2200 / Night</h3>
-            <a href="booking.php?room=Family Room" class="btn">Book Now</a>
-        </div>
-
-    </div>
-</section>
-
-<footer>
-    <p>© 2026 Online Guest House Booking</p>
-</footer>
-
-</body>
-</html>
+$rooms = [
+ ['Single Room','₹800','Ideal for one guest','A cosy, well-kept room for a simple and comfortable stay.','https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80'],
+ ['Double Room','₹1,500','Ideal for two guests','A spacious room with a relaxing atmosphere for two.','https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=80'],
+ ['Family Room','₹2,200','Ideal for families','Extra room to relax and enjoy a comfortable family visit.','https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80']
+]; ?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Our Rooms | Guest House</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header"><a class="brand" href="index.php">Guest<span>House</span></a><nav><a href="index.php">Home</a><a class="active" href="rooms.php">Rooms</a><a href="booking.php">Book Now</a><a href="contact.php">Contact</a><a href="admin.php">Dashboard</a></nav></header>
+<main><section class="page-banner"><p class="eyebrow">FIND YOUR SPACE</p><h1>Our Rooms</h1><p>Choose the room that suits your stay.</p></section><section class="section"><div class="room-grid"><?php foreach($rooms as $r): ?><article class="room-card"><img src="<?= htmlspecialchars($r[4]) ?>" alt="<?= htmlspecialchars($r[0]) ?>"><div class="room-info"><span class="room-tag"><?= htmlspecialchars($r[2]) ?></span><h2><?= htmlspecialchars($r[0]) ?></h2><p><?= htmlspecialchars($r[3]) ?></p><strong><?= htmlspecialchars($r[1]) ?> <small>/ night</small></strong><a class="btn btn-small" href="booking.php?room=<?= urlencode($r[0]) ?>">Book Now</a></div></article><?php endforeach; ?></div></section></main><footer><span>© <?= date('Y') ?> Online Guest House Booking</span><span>We look forward to welcoming you.</span></footer></body></html>
